@@ -1,0 +1,4 @@
+.agents/
+edge-*/
+screenshot*.png
+*.tmp

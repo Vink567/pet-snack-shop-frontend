@@ -1,0 +1,1509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>爪味研究所 | 宠物零食商城</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --surface: #fffdf8;
+      --surface-2: #f0f7f0;
+      --ink: #1c2a24;
+      --muted: #66736c;
+      --line: #dfe5dc;
+      --brand: #1f6f4a;
+      --brand-dark: #155437;
+      --warm: #c65f2f;
+      --gold: #e7b84a;
+      --blue: #4b7f8f;
+      --shadow: 0 18px 48px rgba(29, 51, 40, .12);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(231, 184, 74, .14), transparent 34rem),
+        linear-gradient(180deg, #fbfaf5 0%, var(--bg) 42%, #f5f7f2 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(31, 111, 74, .42);
+      outline-offset: 3px;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 239, .88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(223, 229, 220, .8);
+    }
+
+    .topbar-inner {
+      width: min(1180px, calc(100% - 32px));
+      min-height: 68px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: #fffdf8;
+      background: var(--brand);
+      border: 1px solid rgba(21, 84, 55, .22);
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(31, 111, 74, .18);
+      flex: 0 0 auto;
+    }
+
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-jump,
+    .ghost-btn,
+    .primary-btn,
+    .icon-btn,
+    .chip {
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      min-height: 44px;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .cart-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border-color: var(--line);
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(29, 51, 40, .08);
+    }
+
+    .cart-jump:hover,
+    .ghost-btn:hover,
+    .icon-btn:hover,
+    .chip:hover {
+      transform: translateY(-1px);
+      border-color: rgba(31, 111, 74, .35);
+    }
+
+    .cart-count {
+      min-width: 26px;
+      height: 26px;
+      padding: 0 8px;
+      display: inline-grid;
+      place-items: center;
+      color: #fff;
+      background: var(--warm);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 42px;
+      align-items: center;
+      padding: 52px 0 36px;
+    }
+
+    .eyebrow {
+      width: max-content;
+      max-width: 100%;
+      margin: 0 0 16px;
+      padding: 7px 10px;
+      color: var(--brand-dark);
+      background: rgba(31, 111, 74, .1);
+      border: 1px solid rgba(31, 111, 74, .16);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 630px;
+      margin: 18px 0 0;
+      color: #4a5a51;
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 18px;
+      color: #fffdf8;
+      background: var(--brand);
+      border-color: var(--brand);
+      font-weight: 800;
+      box-shadow: 0 14px 28px rgba(31, 111, 74, .22);
+    }
+
+    .primary-btn:hover {
+      background: var(--brand-dark);
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:disabled {
+      cursor: not-allowed;
+      color: #f1f4ef;
+      background: #8fa496;
+      border-color: #8fa496;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 16px;
+      color: var(--ink);
+      background: rgba(255, 253, 248, .72);
+      border-color: var(--line);
+      font-weight: 800;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+      border: 1px solid rgba(223, 229, 220, .9);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255, 253, 248, .96), rgba(232, 241, 232, .9)),
+        repeating-linear-gradient(90deg, rgba(31, 111, 74, .05) 0 1px, transparent 1px 28px);
+      box-shadow: var(--shadow);
+    }
+
+    .shelf {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      bottom: 42px;
+      height: 18px;
+      background: #d9c19a;
+      border-radius: 999px;
+      box-shadow: 0 18px 28px rgba(68, 47, 30, .14);
+    }
+
+    .pack {
+      position: absolute;
+      bottom: 58px;
+      width: 118px;
+      height: 168px;
+      border-radius: 8px 8px 12px 12px;
+      box-shadow: 0 18px 32px rgba(29, 51, 40, .18);
+    }
+
+    .pack::before {
+      content: "";
+      position: absolute;
+      inset: 14px 18px auto;
+      height: 42px;
+      border: 2px solid rgba(255, 255, 255, .82);
+      border-radius: 999px;
+    }
+
+    .pack::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 24px;
+      height: 46px;
+      border-radius: 999px 999px 12px 12px;
+      background: rgba(255, 253, 248, .86);
+    }
+
+    .pack-1 {
+      left: 42px;
+      background: linear-gradient(180deg, #286f4f, #1d533b);
+      transform: rotate(-6deg);
+    }
+
+    .pack-2 {
+      left: 145px;
+      z-index: 2;
+      width: 134px;
+      height: 198px;
+      background: linear-gradient(180deg, #e4ad38, #c96231);
+    }
+
+    .pack-3 {
+      right: 44px;
+      background: linear-gradient(180deg, #4b7f8f, #2b5966);
+      transform: rotate(6deg);
+    }
+
+    .bowl {
+      position: absolute;
+      right: 58px;
+      bottom: 40px;
+      width: 118px;
+      height: 54px;
+      border-radius: 0 0 58px 58px;
+      background: #fffdf8;
+      border: 1px solid rgba(29, 51, 40, .12);
+      box-shadow: 0 18px 24px rgba(29, 51, 40, .14);
+    }
+
+    .bowl::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: -12px;
+      height: 24px;
+      border-radius: 999px;
+      background: #d7804c;
+      box-shadow:
+        18px -8px 0 -3px #6c8d57,
+        42px -4px 0 -5px #d6a235,
+        62px -9px 0 -4px #9b5134;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 6px 0 28px;
+    }
+
+    .trust-item {
+      min-height: 72px;
+      padding: 14px 16px;
+      background: rgba(255, 253, 248, .78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .trust-item strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 15px;
+    }
+
+    .trust-item span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr) 340px;
+      gap: 20px;
+      align-items: start;
+      padding-bottom: 46px;
+    }
+
+    .panel,
+    .product-card,
+    .cart-panel {
+      background: rgba(255, 253, 248, .9);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 26px rgba(29, 51, 40, .06);
+    }
+
+    .filters {
+      position: sticky;
+      top: 88px;
+      padding: 18px;
+    }
+
+    .panel-title,
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .field {
+      margin-top: 18px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #34453b;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .select,
+    .search {
+      width: 100%;
+      min-height: 44px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #cdd8cf;
+      border-radius: var(--radius);
+    }
+
+    .search {
+      padding: 0 12px;
+    }
+
+    .select {
+      padding: 0 10px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      min-height: 38px;
+      padding: 0 11px;
+      color: #2c3e34;
+      background: #fff;
+      border-color: #cdd8cf;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .chip[aria-pressed="true"] {
+      color: #fffdf8;
+      background: var(--brand);
+      border-color: var(--brand);
+    }
+
+    .clear-btn {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .products-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 4px 0 16px;
+    }
+
+    .products-head p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 168px 1fr;
+    }
+
+    .product-media {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .product-media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .62), transparent 42%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .32) 0 1px, transparent 1px 24px);
+    }
+
+    .snack-art {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      width: 120px;
+      height: 118px;
+      transform: translateX(-50%);
+      border-radius: 8px 8px 18px 18px;
+      box-shadow: 0 20px 34px rgba(29, 51, 40, .18);
+    }
+
+    .snack-art::before {
+      content: "";
+      position: absolute;
+      left: 17px;
+      right: 17px;
+      top: 16px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, .86);
+    }
+
+    .snack-art::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 18px;
+      height: 30px;
+      border-radius: 999px 999px 10px 10px;
+      background: rgba(255, 253, 248, .8);
+      box-shadow:
+        8px -22px 0 -10px rgba(255, 253, 248, .65),
+        48px -19px 0 -11px rgba(255, 253, 248, .68);
+    }
+
+    .tone-green { background: linear-gradient(180deg, #2d8056, #1f5b3e); }
+    .tone-orange { background: linear-gradient(180deg, #e9b94c, #c85f31); }
+    .tone-blue { background: linear-gradient(180deg, #68a1ad, #315d68); }
+    .tone-berry { background: linear-gradient(180deg, #b96870, #713d55); }
+    .tone-gold { background: linear-gradient(180deg, #dfc36e, #9b7b33); }
+    .tone-sage { background: linear-gradient(180deg, #90a86c, #536b43); }
+
+    .badge-row {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .badge {
+      display: inline-flex;
+      min-height: 28px;
+      align-items: center;
+      padding: 0 9px;
+      color: #fff;
+      background: rgba(28, 42, 36, .82);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .stock {
+      color: #284034;
+      background: rgba(255, 253, 248, .88);
+      border: 1px solid rgba(29, 51, 40, .14);
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      min-height: 240px;
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .product-name {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.28;
+    }
+
+    .price {
+      color: var(--brand-dark);
+      font-size: 20px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .meta {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .desc {
+      margin: 10px 0 0;
+      color: #3f5047;
+      font-size: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 13px;
+    }
+
+    .tag {
+      padding: 4px 8px;
+      color: #405249;
+      background: #eef4ee;
+      border: 1px solid #dbe7db;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 9px;
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    .add-btn {
+      flex: 1;
+    }
+
+    .mini-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      color: var(--brand-dark);
+      background: #fff;
+      border: 1px solid #cdd8cf;
+      border-radius: var(--radius);
+      font-weight: 800;
+    }
+
+    .cart-panel {
+      position: sticky;
+      top: 88px;
+      overflow: hidden;
+    }
+
+    .cart-head {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .cart-items {
+      max-height: 360px;
+      overflow: auto;
+      padding: 6px 14px;
+    }
+
+    .empty {
+      padding: 28px 10px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 13px 0;
+      border-bottom: 1px solid #edf0eb;
+    }
+
+    .cart-item:last-child {
+      border-bottom: 0;
+    }
+
+    .cart-item h3 {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .cart-item p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .qty {
+      display: inline-grid;
+      grid-template-columns: 34px 34px 34px;
+      align-items: center;
+      overflow: hidden;
+      border: 1px solid #cdd8cf;
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .qty button {
+      width: 34px;
+      height: 34px;
+      color: var(--brand-dark);
+      background: #fff;
+      border: 0;
+      font-weight: 900;
+    }
+
+    .qty span {
+      display: grid;
+      place-items: center;
+      height: 34px;
+      border-inline: 1px solid #e5ebe4;
+      font-weight: 800;
+    }
+
+    .remove-btn {
+      margin-top: 8px;
+      color: #8f3f29;
+      background: none;
+      border: 0;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .summary {
+      padding: 16px 18px 18px;
+      background: #f6f8f3;
+      border-top: 1px solid var(--line);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+      color: #46564e;
+      font-size: 14px;
+    }
+
+    .summary-row.total {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #dfe5dc;
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .notice {
+      min-height: 22px;
+      margin: 10px 0 0;
+      color: var(--brand-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(18, 27, 23, .48);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(520px, 100%);
+      max-height: calc(100vh - 36px);
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, .48);
+      border-radius: var(--radius);
+      box-shadow: 0 28px 80px rgba(18, 27, 23, .28);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .modal-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background: #fff;
+      border-color: #cdd8cf;
+      flex: 0 0 auto;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .detail-media {
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border-radius: var(--radius);
+      background: #eef4ee;
+    }
+
+    .detail-media .snack-art {
+      bottom: 22px;
+      width: 140px;
+      height: 136px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .detail-stat {
+      padding: 12px;
+      background: #f6f8f3;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .detail-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .detail-stat strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 60;
+      width: max-content;
+      max-width: calc(100% - 32px);
+      padding: 12px 16px;
+      color: #fffdf8;
+      background: #1b2d25;
+      border-radius: var(--radius);
+      box-shadow: 0 16px 36px rgba(18, 27, 23, .26);
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 1060px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 300px;
+      }
+
+      .shop-layout {
+        grid-template-columns: 230px minmax(0, 1fr);
+      }
+
+      .cart-panel {
+        position: static;
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page,
+      .topbar-inner {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .topbar-inner {
+        min-height: 64px;
+      }
+
+      .brand span {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 32px;
+        gap: 24px;
+      }
+
+      .hero-copy {
+        font-size: 15px;
+      }
+
+      .hero-actions .primary-btn,
+      .hero-actions .ghost-btn {
+        flex: 1 1 160px;
+      }
+
+      .hero-visual {
+        min-height: 250px;
+      }
+
+      .pack {
+        transform: scale(.82);
+      }
+
+      .pack-1 { left: 20px; }
+      .pack-2 { left: 98px; }
+      .pack-3 { right: 18px; }
+
+      .trust-strip,
+      .shop-layout,
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        position: static;
+      }
+
+      .products-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .product-card {
+        grid-template-rows: 150px 1fr;
+      }
+
+      .cart-jump {
+        padding: 0 10px;
+      }
+
+      .cart-jump .cart-text {
+        display: none;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-actions {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="爪味研究所">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7.6 10.7c1.1 0 2-1.2 2-2.7s-.9-2.7-2-2.7-2 1.2-2 2.7.9 2.7 2 2.7Zm8.8 0c1.1 0 2-1.2 2-2.7s-.9-2.7-2-2.7-2 1.2-2 2.7.9 2.7 2 2.7ZM5.3 15.5c0-1 .8-1.9 1.8-1.9.7 0 1.3.4 1.7 1 .7 1.1 1.7 1.9 3.2 1.9s2.5-.8 3.2-1.9c.4-.6 1-.9 1.7-.9 1 0 1.8.8 1.8 1.9 0 2.2-2.9 4.1-6.7 4.1s-6.7-1.9-6.7-4.2Z" fill="currentColor"/>
+            <path d="M4.7 13.3c.9 0 1.6-1 1.6-2.2S5.6 8.9 4.7 8.9 3.1 9.9 3.1 11.1s.7 2.2 1.6 2.2Zm14.6 0c.9 0 1.6-1 1.6-2.2s-.7-2.2-1.6-2.2-1.6 1-1.6 2.2.7 2.2 1.6 2.2Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <strong>爪味研究所</strong>
+          <span>天然配方宠物零食</span>
+        </div>
+      </div>
+      <nav class="nav-actions" aria-label="主要操作">
+        <a class="cart-jump" href="#cart">
+          <span aria-hidden="true">购物车</span>
+          <span class="cart-text">去结算</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div>
+        <p class="eyebrow">低温烘焙 · 真实肉源 · 小袋新鲜</p>
+        <h1 id="heroTitle">给毛孩子挑一袋更安心的日常奖励。</h1>
+        <p class="hero-copy">按宠物类型、口味和功能快速筛选，看到合适的零食就能加入购物车。页面已做完整前端交互，适合继续接入真实商品接口。</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#products">开始挑选</a>
+          <a class="ghost-btn" href="#cart">查看购物车</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="宠物零食包装展示">
+        <div class="pack pack-1"></div>
+        <div class="pack pack-2"></div>
+        <div class="pack pack-3"></div>
+        <div class="bowl"></div>
+        <div class="shelf"></div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="服务承诺">
+      <div class="trust-item"><strong>48 小时内烘焙发货</strong><span>减少囤货氧化，口感更稳定</span></div>
+      <div class="trust-item"><strong>配料表透明</strong><span>每款标注主料、克重和适用对象</span></div>
+      <div class="trust-item"><strong>满 99 元免配送费</strong><span>购物车实时计算优惠门槛</span></div>
+      <div class="trust-item"><strong>7 天未拆可退</strong><span>试错成本更低，囤粮更放心</span></div>
+    </section>
+
+    <section class="shop-layout" id="products" aria-label="商品购买区">
+      <aside class="panel filters" aria-label="商品筛选">
+        <h2 class="panel-title">筛选商品</h2>
+        <div class="field">
+          <label for="searchInput">搜索</label>
+          <input class="search" id="searchInput" type="search" placeholder="输入鸡肉、洁齿、冻干">
+        </div>
+        <div class="field">
+          <label>宠物类型</label>
+          <div class="chip-group" id="petFilters" aria-label="宠物类型筛选"></div>
+        </div>
+        <div class="field">
+          <label>功能偏好</label>
+          <div class="chip-group" id="benefitFilters" aria-label="功能偏好筛选"></div>
+        </div>
+        <div class="field">
+          <label for="sortSelect">排序</label>
+          <select class="select" id="sortSelect">
+            <option value="popular">推荐优先</option>
+            <option value="priceAsc">价格从低到高</option>
+            <option value="priceDesc">价格从高到低</option>
+            <option value="rating">评分最高</option>
+          </select>
+        </div>
+        <button class="ghost-btn clear-btn" type="button" id="clearFilters">清空筛选</button>
+      </aside>
+
+      <div>
+        <div class="products-head">
+          <div>
+            <h2 class="section-title">商品列表</h2>
+            <p id="resultText">共 0 款零食</p>
+          </div>
+          <button class="ghost-btn" type="button" id="recommendBtn">只看高复购</button>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+
+      <aside class="cart-panel" id="cart" aria-label="购物车">
+        <div class="cart-head">
+          <h2 class="panel-title">购物车</h2>
+          <p>满 99 元免配送费，结算按钮会模拟下单反馈。</p>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="summary">
+          <div class="summary-row"><span>商品小计</span><strong id="subtotal">¥0.00</strong></div>
+          <div class="summary-row"><span>配送费</span><strong id="shipping">¥0.00</strong></div>
+          <div class="summary-row"><span>优惠</span><strong id="discount">-¥0.00</strong></div>
+          <div class="summary-row total"><span>应付合计</span><strong id="total">¥0.00</strong></div>
+          <button class="primary-btn checkout-btn" type="button" id="checkoutBtn" disabled>结算</button>
+          <p class="notice" id="cartNotice" aria-live="polite"></p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="detailTitle">商品详情</h2>
+          <p id="detailSubtitle"></p>
+        </div>
+        <button class="icon-btn" type="button" id="closeModal" aria-label="关闭商品详情">×</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      {
+        id: "p1",
+        name: "鸡胸肉低温脆片",
+        pet: "犬猫通用",
+        benefit: "高蛋白",
+        flavor: "原味鸡肉",
+        price: 39,
+        weight: "80g",
+        rating: 4.9,
+        sold: 1680,
+        stock: 42,
+        tone: "tone-green",
+        badge: "高复购",
+        tags: ["单一肉源", "无谷", "训练奖励"],
+        desc: "整块鸡胸切片低温烘焙，适合日常奖励和训练补充。",
+        detail: "粗蛋白约 62%，配料只有鸡胸肉和少量迷迭香提取物。质地偏脆，小型犬和猫咪也容易咬开。"
+      },
+      {
+        id: "p2",
+        name: "南瓜牛肉洁齿棒",
+        pet: "狗狗",
+        benefit: "洁齿",
+        flavor: "牛肉南瓜",
+        price: 49,
+        weight: "120g",
+        rating: 4.8,
+        sold: 1240,
+        stock: 26,
+        tone: "tone-orange",
+        badge: "洁齿推荐",
+        tags: ["耐咬", "膳食纤维", "中大型犬"],
+        desc: "波纹棒身帮助摩擦牙面，南瓜纤维让口感更柔韧。",
+        detail: "适合 6 月龄以上狗狗。建议主人陪同喂食，并根据狗狗体型控制每日 1-2 根。"
+      },
+      {
+        id: "p3",
+        name: "鳕鱼冻干小方",
+        pet: "猫咪",
+        benefit: "护毛",
+        flavor: "深海鳕鱼",
+        price: 59,
+        weight: "60g",
+        rating: 4.95,
+        sold: 2140,
+        stock: 18,
+        tone: "tone-blue",
+        badge: "猫咪爱吃",
+        tags: ["冻干", "Omega-3", "拌粮"],
+        desc: "入口即散的鱼肉冻干，可直接喂食，也能捏碎拌粮。",
+        detail: "选用鳕鱼肉冻干成型，鱼香明显，适合挑食猫。开封后建议密封冷藏保存。"
+      },
+      {
+        id: "p4",
+        name: "鸭肉蓝莓软粒",
+        pet: "犬猫通用",
+        benefit: "肠胃友好",
+        flavor: "鸭肉蓝莓",
+        price: 45,
+        weight: "90g",
+        rating: 4.7,
+        sold: 860,
+        stock: 33,
+        tone: "tone-berry",
+        badge: "软糯口感",
+        tags: ["低敏肉源", "小颗粒", "老年友好"],
+        desc: "鸭肉搭配蓝莓，颗粒柔软，适合牙口敏感的小伙伴。",
+        detail: "低温蒸烘保留软糯质地，适合幼宠、老年宠或刚换粮阶段的小奖励。"
+      },
+      {
+        id: "p5",
+        name: "羊奶酪营养小饼",
+        pet: "狗狗",
+        benefit: "补钙",
+        flavor: "羊奶酪",
+        price: 36,
+        weight: "100g",
+        rating: 4.65,
+        sold: 730,
+        stock: 51,
+        tone: "tone-gold",
+        badge: "新手友好",
+        tags: ["奶香", "小饼干", "训练包"],
+        desc: "小尺寸奶酪饼干，适合作为出门训练和召回奖励。",
+        detail: "奶香明显但不油腻，硬度适中。对乳制品敏感的宠物建议少量试喂。"
+      },
+      {
+        id: "p6",
+        name: "猫草鸡肉化毛球",
+        pet: "猫咪",
+        benefit: "化毛",
+        flavor: "鸡肉猫草",
+        price: 42,
+        weight: "75g",
+        rating: 4.85,
+        sold: 1520,
+        stock: 29,
+        tone: "tone-sage",
+        badge: "换季必备",
+        tags: ["猫草纤维", "湿润软芯", "小颗粒"],
+        desc: "猫草纤维配鸡肉软芯，换毛季可作为日常辅助零食。",
+        detail: "建议每周 3-4 次，每次 4-6 粒。不能替代主粮或兽医建议。"
+      }
+    ];
+
+    const state = {
+      pet: "全部",
+      benefit: "全部",
+      search: "",
+      sort: "popular",
+      cart: new Map(),
+      highRepeatOnly: false
+    };
+
+    const money = value => `¥${value.toFixed(2)}`;
+    const byId = id => document.getElementById(id);
+
+    const petFilters = ["全部", "犬猫通用", "狗狗", "猫咪"];
+    const benefitFilters = ["全部", "高蛋白", "洁齿", "护毛", "肠胃友好", "补钙", "化毛"];
+
+    function createIcon(name) {
+      const icons = {
+        cart: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M6 7h14l-1.4 8.1a2 2 0 0 1-2 1.7H9a2 2 0 0 1-2-1.6L5.2 4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21h.1M17 21h.1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+        eye: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>'
+      };
+      return icons[name] || "";
+    }
+
+    function initChips() {
+      byId("petFilters").innerHTML = petFilters.map(item => (
+        `<button class="chip" type="button" data-filter="pet" data-value="${item}" aria-pressed="${state.pet === item}">${item}</button>`
+      )).join("");
+      byId("benefitFilters").innerHTML = benefitFilters.map(item => (
+        `<button class="chip" type="button" data-filter="benefit" data-value="${item}" aria-pressed="${state.benefit === item}">${item}</button>`
+      )).join("");
+    }
+
+    function getFilteredProducts() {
+      const keyword = state.search.trim().toLowerCase();
+      let list = products.filter(product => {
+        const matchPet = state.pet === "全部" || product.pet === state.pet;
+        const matchBenefit = state.benefit === "全部" || product.benefit === state.benefit;
+        const matchSearch = !keyword || [
+          product.name,
+          product.pet,
+          product.benefit,
+          product.flavor,
+          product.desc,
+          product.tags.join(" ")
+        ].join(" ").toLowerCase().includes(keyword);
+        const matchRepeat = !state.highRepeatOnly || product.sold >= 1200;
+        return matchPet && matchBenefit && matchSearch && matchRepeat;
+      });
+
+      if (state.sort === "priceAsc") list = list.sort((a, b) => a.price - b.price);
+      if (state.sort === "priceDesc") list = list.sort((a, b) => b.price - a.price);
+      if (state.sort === "rating") list = list.sort((a, b) => b.rating - a.rating);
+      if (state.sort === "popular") list = list.sort((a, b) => b.sold - a.sold);
+      return list;
+    }
+
+    function renderProducts() {
+      const list = getFilteredProducts();
+      byId("resultText").textContent = `共 ${list.length} 款零食`;
+      byId("recommendBtn").textContent = state.highRepeatOnly ? "查看全部商品" : "只看高复购";
+
+      byId("productGrid").innerHTML = list.length ? list.map(product => `
+        <article class="product-card">
+          <div class="product-media" aria-label="${product.name}包装图">
+            <div class="badge-row">
+              <span class="badge">${product.badge}</span>
+              <span class="badge stock">库存 ${product.stock}</span>
+            </div>
+            <div class="snack-art ${product.tone}" aria-hidden="true"></div>
+          </div>
+          <div class="product-body">
+            <div class="product-top">
+              <h3 class="product-name">${product.name}</h3>
+              <div class="price">${money(product.price)}</div>
+            </div>
+            <p class="meta">${product.pet} · ${product.flavor} · ${product.weight} · 评分 ${product.rating}</p>
+            <p class="desc">${product.desc}</p>
+            <div class="tags">${product.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+            <div class="product-actions">
+              <button class="primary-btn add-btn" type="button" data-add="${product.id}">${createIcon("cart")}加入购物车</button>
+              <button class="mini-btn" type="button" data-detail="${product.id}">${createIcon("eye")}详情</button>
+            </div>
+          </div>
+        </article>
+      `).join("") : `
+        <div class="panel empty">没有找到匹配商品，试试清空筛选或换个关键词。</div>
+      `;
+    }
+
+    function renderCart() {
+      const cartItems = Array.from(state.cart.entries()).map(([id, qty]) => {
+        const product = products.find(item => item.id === id);
+        return { ...product, qty };
+      });
+
+      const count = cartItems.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = subtotal === 0 || subtotal >= 99 ? 0 : 12;
+      const discount = subtotal >= 160 ? 15 : 0;
+      const total = Math.max(0, subtotal + shipping - discount);
+
+      byId("cartCount").textContent = count;
+      byId("subtotal").textContent = money(subtotal);
+      byId("shipping").textContent = money(shipping);
+      byId("discount").textContent = `-${money(discount)}`;
+      byId("total").textContent = money(total);
+      byId("checkoutBtn").disabled = count === 0;
+
+      if (!cartItems.length) {
+        byId("cartItems").innerHTML = '<div class="empty">购物车还空着。挑一款零食试试。</div>';
+        byId("cartNotice").textContent = "";
+        return;
+      }
+
+      byId("cartItems").innerHTML = cartItems.map(item => `
+        <div class="cart-item">
+          <div>
+            <h3>${item.name}</h3>
+            <p>${money(item.price)} / ${item.weight}</p>
+            <button class="remove-btn" type="button" data-remove="${item.id}">移除</button>
+          </div>
+          <div class="qty" aria-label="${item.name}数量">
+            <button type="button" data-dec="${item.id}" aria-label="减少 ${item.name}">−</button>
+            <span>${item.qty}</span>
+            <button type="button" data-inc="${item.id}" aria-label="增加 ${item.name}">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      if (subtotal < 99) {
+        byId("cartNotice").textContent = `再买 ${money(99 - subtotal)} 可免配送费`;
+      } else if (subtotal < 160) {
+        byId("cartNotice").textContent = `已免配送费，再买 ${money(160 - subtotal)} 立减 15 元`;
+      } else {
+        byId("cartNotice").textContent = "已享受满减和免配送费";
+      }
+    }
+
+    function addToCart(id) {
+      const current = state.cart.get(id) || 0;
+      const product = products.find(item => item.id === id);
+      if (current >= product.stock) {
+        showToast("库存不够啦，先别再加了。");
+        return;
+      }
+      state.cart.set(id, current + 1);
+      renderCart();
+      showToast(`${product.name} 已加入购物车`);
+    }
+
+    function showDetail(id) {
+      const product = products.find(item => item.id === id);
+      byId("detailTitle").textContent = product.name;
+      byId("detailSubtitle").textContent = `${product.pet} · ${product.flavor} · ${product.weight}`;
+      byId("detailBody").innerHTML = `
+        <div class="detail-media">
+          <div class="snack-art ${product.tone}" aria-hidden="true"></div>
+        </div>
+        <p class="desc">${product.detail}</p>
+        <div class="detail-grid">
+          <div class="detail-stat"><span>价格</span><strong>${money(product.price)}</strong></div>
+          <div class="detail-stat"><span>评分</span><strong>${product.rating} / 5</strong></div>
+          <div class="detail-stat"><span>已售</span><strong>${product.sold} 袋</strong></div>
+        </div>
+        <div class="tags">${product.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+        <div class="modal-actions">
+          <button class="primary-btn add-btn" type="button" data-add="${product.id}">${createIcon("cart")}加入购物车</button>
+          <button class="ghost-btn" type="button" data-close-modal>继续浏览</button>
+        </div>
+      `;
+      byId("detailModal").classList.add("is-open");
+      byId("closeModal").focus();
+    }
+
+    function closeModal() {
+      byId("detailModal").classList.remove("is-open");
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = byId("toast");
+      toast.textContent = message;
+      toast.classList.add("is-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-show"), 1800);
+    }
+
+    document.addEventListener("click", event => {
+      const target = event.target.closest("button");
+      if (!target) return;
+
+      if (target.dataset.filter) {
+        state[target.dataset.filter] = target.dataset.value;
+        initChips();
+        renderProducts();
+      }
+
+      if (target.dataset.add) addToCart(target.dataset.add);
+      if (target.dataset.detail) showDetail(target.dataset.detail);
+      if (target.dataset.closeModal !== undefined) closeModal();
+
+      if (target.dataset.inc) {
+        addToCart(target.dataset.inc);
+      }
+
+      if (target.dataset.dec) {
+        const current = state.cart.get(target.dataset.dec) || 0;
+        if (current <= 1) state.cart.delete(target.dataset.dec);
+        else state.cart.set(target.dataset.dec, current - 1);
+        renderCart();
+      }
+
+      if (target.dataset.remove) {
+        const product = products.find(item => item.id === target.dataset.remove);
+        state.cart.delete(target.dataset.remove);
+        renderCart();
+        showToast(`${product.name} 已移出购物车`);
+      }
+    });
+
+    byId("searchInput").addEventListener("input", event => {
+      state.search = event.target.value;
+      renderProducts();
+    });
+
+    byId("sortSelect").addEventListener("change", event => {
+      state.sort = event.target.value;
+      renderProducts();
+    });
+
+    byId("clearFilters").addEventListener("click", () => {
+      state.pet = "全部";
+      state.benefit = "全部";
+      state.search = "";
+      state.sort = "popular";
+      state.highRepeatOnly = false;
+      byId("searchInput").value = "";
+      byId("sortSelect").value = "popular";
+      initChips();
+      renderProducts();
+    });
+
+    byId("recommendBtn").addEventListener("click", () => {
+      state.highRepeatOnly = !state.highRepeatOnly;
+      renderProducts();
+    });
+
+    byId("checkoutBtn").addEventListener("click", () => {
+      if (!state.cart.size) return;
+      showToast("订单已提交模拟结算，稍后会有客服确认。");
+      state.cart.clear();
+      renderCart();
+    });
+
+    byId("closeModal").addEventListener("click", closeModal);
+    byId("detailModal").addEventListener("click", event => {
+      if (event.target.id === "detailModal") closeModal();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    initChips();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
